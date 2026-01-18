@@ -1,0 +1,33 @@
+name: hello-world-snap
+version: "1.0.0"
+summary: Hello World service for Raspberry Pi
+description: |
+  A simple Python service that prints "Hello World" with an incrementing counter
+  every second. Runs as a systemd service on Ubuntu Core.
+
+base: core24
+grade: devel
+confinement: strict
+platforms:
+  arm64:
+  amd64:
+
+parts:
+  hello-world:
+    plugin: python
+    source: .
+    python-requirements:
+      - requirements.txt
+    python-packages: []
+
+apps:
+  hello-world-service:
+    command: bin/hello-world
+    daemon: simple
+    plugs:
+      - network-bind
+      - system-observe
+    restart-condition: always
+    restart-delay: 5s
+    environment:
+      PYTHONUNBUFFERED: "1"
